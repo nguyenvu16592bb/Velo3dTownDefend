@@ -72,3 +72,42 @@ hiện thị trấn và chơi được ngay cả khi không tải được file 
   Three.js đọc lại file `.scene`.
 - Đuốc chỉ dùng 2 đèn điểm thật (Portal + 1 đuốc) để nhẹ máy điện thoại,
   các đuốc còn lại dùng vật liệu phát sáng.
+
+## Demo3d gốc (velo-engine/velo@3d)
+
+Thêm ngày 2026-11-28 (chưa đẩy lên GitHub): scene demo 3D **gốc** của
+Velo Engine, copy nguyên văn từ repo
+[velo-engine/velo](https://github.com/velo-engine/velo/tree/3d),
+branch `3d`, tree SHA `91d04dbe76ad05c1558349b8f1e6cb22b864cf8b`.
+
+| File | Nội dung |
+| --- | --- |
+| `demo3d/main.scene` (8.471 B, md5 `1b9f625e…`) | Scene gốc: arena hoàng hôn, 89 node — Ground 240, Plaza, Pond, Portal, HealSpring, 4 đuốc, 7 cây, 3 pha lê, Slime x2, Drone x2, Golem, 2 runner vang/bóng, Hero, HUD |
+| `demo3d/main.scene.meta` | `id: d3a10001`, `kind: scene`, `version: 1` |
+| `demo3d/main.v` / `game.v` / `combat.v` | Code game thật bằng V (1.426 / 17.150 / 17.285 B) |
+| `demo3d/README.md` | Ghi nguồn, cách chạy thật, ghi chú model hero |
+| `demo3d.html` | Viewer Three.js chơi được trên điện thoại (đọc `demo3d/main.scene` lúc chạy) |
+| `prefabs/` (đã có từ trước) | 7 prefab gốc demo3d, md5 khớp với upstream |
+
+**Nói thẳng:** demo 3D thật chỉ chạy trên desktop bằng
+`v run examples/demo3d` (V + gg/sokol). Runtime WebGL trên web của
+Velo chỉ làm 2D, không chạy được scene này — `demo3d.html` là bản
+port Three.js đọc lại file `.scene`, giống như `index.html` của
+Town Defend. Nhánh `3d` của repo velo **không có file LICENSE**
+(đã kiểm tra LICENSE / LICENSE.md / COPYING / GitHub license API —
+đều 404), nên các file demo3d ở đây chỉ dùng để demo / tham khảo,
+ghi rõ nguồn.
+
+**Mở trên điện thoại** (sau khi đẩy + bật Pages):
+**https://nguyenvu16592bb.github.io/Velo3dTownDefend/demo3d.html**
+
+**Điều khiển:** joystick trái dưới để di chuyển hero, nút **⚔ Chém**
+phải dưới để chém quái trước mặt, kéo vùng trống để xoay camera,
+chụm 2 ngón để zoom. Nhặt đủ 10 orb là thắng; HP về 0 là thua.
+Đứng trên HealSpring (vòng xanh) để hồi máu.
+
+**Model hero:** `main.scene` tham chiếu `than_dieu_run.fbx`
+(3,8 MB, Mixamo "Fast Run") — file nhị phân nên **không có** trong
+repo này; trong `demo3d.html` hero chỉ là hình khối đơn giản. Muốn
+có file thật trong repo, bạn upload qua GitHub web UI vào
+`demo3d/assets/models/` (xem `demo3d/README.md`).
