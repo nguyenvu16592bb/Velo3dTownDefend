@@ -1,0 +1,12 @@
+{"entries": [
+  {"id": "a3d0f8b1", "path": "models/than_dieu_run.fbx", "kind": "model", "settings": {}, "deps": [], "bytes": 3797328, "hash": 2561873179},
+  {"id": "d3a10008", "path": "prefabs/crystal.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 1027, "hash": 30908046},
+  {"id": "d3a10004", "path": "prefabs/drone.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 1330, "hash": 2679206175},
+  {"id": "d3a10005", "path": "prefabs/golem.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 2476, "hash": 770015529},
+  {"id": "d3a10002", "path": "prefabs/orb.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 977, "hash": 1851466456},
+  {"id": "d3a10003", "path": "prefabs/slime.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 1018, "hash": 123308317},
+  {"id": "d3a10006", "path": "prefabs/torch.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 878, "hash": 614798948},
+  {"id": "d3a10007", "path": "prefabs/tree.scene", "kind": "scene", "settings": {}, "deps": [], "bytes": 706, "hash": 1056069702},
+  {"id": "d3a10001", "path": "scenes/main.scene", "kind": "scene", "settings": {}, "deps": ["d3a10006", "d3a10007", "d3a10008", "d3a10002", "d3a10003", "d3a10004", "d3a10005", "a3d0f8b1"], "bytes": 8471, "hash": 812290269}
+],
+"atlas": {"pages": [], "regions": {}}}

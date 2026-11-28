@@ -11,8 +11,10 @@ Quái đi ra từ Portal phía nam, đi dọc đường qua Cổng vào Town Hal
 cung tự bắn, hero chạy ra chém/đánh phép hỗ trợ. Giữ được Town Hall qua
 5 đợt thì thắng; Town HP về 0 thì thua.
 
-> **Chạy trên Mac/PC bằng Velo engine desktop.** Bản WebGL trên web của
-> Velo chỉ làm 2D nên game 3D này không chạy trong trình duyệt.
+> **Chạy trên Mac/PC bằng Velo engine desktop, hoặc chơi ngay trên web:**
+> thư mục `build/` là bản build web thật bằng `velo build webgl`
+> (nhánh `3d` — runtime WebGL nhánh này có vẽ 3D), mở
+> `towndefend/build/index.html` trên GitHub Pages là chơi được.
 
 ## Cấu trúc file (giống `examples/demo3d`)
 
@@ -164,8 +166,9 @@ cd ~/velo && v run examples/towndefend --editor
   (xem bên dưới), còn lần chạy đồ họa đầu tiên trên Mac chính là lần
   kiểm tra thật. Nếu gặp lỗi, chạy `v check examples/towndefend` và
   gửi lại thông báo lỗi.
-- **Hero là model FBX thật** (`than_dieu_run.fbx`, 3,8 MB) khi chạy trên
-  Mac/PC — khác bản xem trên điện thoại chỉ là hình khối thay thế.
+- **Hero là model FBX thật** (`than_dieu_run.fbx`, 3,8 MB) cả khi chạy
+  trên Mac/PC lẫn bản build web (`build/assets/models/` đã đóng gói
+  file FBX thật).
 - **Không cần Box2D**: game không import module `physics` (chỉ dùng
   `velo.core`, `velo.assets`, `velo.render`, `velo.render3d`, `math`,
   `rand`, `os` như demo3d), nên không phải cài Box2D.
@@ -187,5 +190,8 @@ cd ~/velo && v run examples/towndefend --editor
   tương ứng, mọi component trong scene đều được đăng ký trong `main.v`
   và định nghĩa trong `game.v`/`combat.v` — không có component mồ côi.
 - `sh -n run-mac.sh`: kiểm tra cú pháp OK.
-- Không có file nhị phân nào trong `towndefend/` (trừ FBX do
-  `run-mac.sh` copy vào lúc chạy, không nằm trong project này).
+- Thư mục nguồn `towndefend/` không có file nhị phân (trừ FBX do
+  `run-mac.sh` copy vào lúc chạy, không nằm trong project này); riêng
+  `towndefend/build/` có FBX hero + `game.<hash>.js` do bản build web
+  tạo ra (ngày 28/11/2026, `velo build webgl` exit 0, đã kiểm chứng
+  file + mở bằng máy chủ local — chưa chơi thử trên trình duyệt thật).

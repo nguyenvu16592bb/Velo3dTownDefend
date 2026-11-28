@@ -32,22 +32,21 @@ cd velo
 v run examples/demo3d
 ```
 
-Cần **V 0.5.2** trở lên (engine dùng gg/sokol để vẽ 3D). Đây là cách duy
-nhất chạy đúng demo 3D — bản WebGL trên web của Velo **chỉ làm 2D**,
-không chạy được scene này.
+Cần **V 0.5.2** trở lên (engine dùng gg/sokol để vẽ 3D).
 
-## Chơi trên điện thoại (bản port Three.js)
+## Chơi trên web (bản build bằng chính engine Velo)
 
-Repo này có `../demo3d.html`: viewer Three.js đọc `main.scene` rồi vẽ
-lại arena và cho chơi được bằng cảm ứng (joystick di chuyển, nút Chém,
-nhặt 10 orb là thắng). Đó là bản port, không phải Velo chạy 3D.
+Thư mục `build/` là bản build web thật bằng `velo build webgl` (nhánh
+`3d`): `index.html` + `game.<hash>.js` + `assets/` (kèm FBX hero).
+Mở `demo3d/build/index.html` trên GitHub Pages là chơi được. Bản game
+Three.js cũ (`demo3d.html`) đã xóa ngày 28/11/2026. Chưa chơi thử bản
+web này trên điện thoại thật.
 
 ## Model hero KHÔNG có trong repo
 
 `main.scene` tham chiếu hero là `SkinnedModel3D` model
 `@asset("a3d0f8b1")` = file `assets/models/than_dieu_run.fbx`
-(3.797.328 B, Mixamo "Fast Run"). Đây là **file nhị phân**, không copy
-vào repo qua công cụ đẩy file text được. Muốn có nó trong repo, bạn
-tự upload file đó qua GitHub web UI vào `demo3d/assets/models/`,
-hoặc chạy thẳng repo velo gốc ở trên (đã có sẵn model).
-Trong `demo3d.html`, hero chỉ là hình khối đơn giản thay thế.
+(3.797.328 B, Mixamo "Fast Run"). Đây là **file nhị phân** nên thư mục
+nguồn `assets/models/` chỉ giữ file `.meta`; nhưng bản build web đã
+đóng gói file FBX thật vào `build/assets/models/` (sha256 khớp file
+gốc upstream), nên hero trong bản web là model thật.

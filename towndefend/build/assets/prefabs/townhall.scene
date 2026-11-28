@@ -1,0 +1,22 @@
+# The Town Hall: the building the enemies want to reach. Its TownHealth is the town's
+# hit points — when it reaches 0 the town has fallen and the game is lost.
+node TownHall {
+  Transform3D { }
+  TownHealth { max = 100 }
+  node Base {
+    Transform3D { position = [0, 2, 0]  scale = [6, 4, 5] }
+    MeshRenderer3D { mesh = "cube"  color = [200, 180, 140]  pattern = "tiles"  shadow = true }
+  }
+  node Roof {
+    Transform3D { position = [0, 5, 0]  scale = [7, 2.5, 6] }
+    MeshRenderer3D { mesh = "cone"  color = [160, 60, 60]  shadow = true }
+  }
+  node Door {
+    Transform3D { position = [0, 1, -2.55]  scale = [1.4, 2, 0.2] }
+    MeshRenderer3D { mesh = "cube"  color = [90, 60, 40] }
+  }
+  node Banner {
+    Transform3D { position = [0, 1.5, -2.7]  scale = [1, 1.2, 0.1] }
+    MeshRenderer3D { mesh = "cube"  color = [255, 215, 120]  emissive = [60, 40, 0] }
+  }
+}
