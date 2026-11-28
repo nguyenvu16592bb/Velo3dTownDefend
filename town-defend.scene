@@ -1,0 +1,312 @@
+# Velo 3D demo: Town Defend — bao ve thi tran khoi quai vat tu Portal.
+# Bien the Town Defend cua demo3d (fixtures/velo/main.scene).
+# Quy uoc huong trong scene nay: Portal o phia Nam (z = -28), Cong o tuong
+# phia Nam (z = -14, doi dien Portal), Town Hall o phia Bac ben trong thi tran.
+# Duong di thang tu Portal (z=-28) qua Cong vao Town Hall (z=8).
+# Hero la file FBX tham chieu @asset("a3d0f8b1") — CHI THAM CHIEU, khong kem
+# file FBX nhi phan nao trong repo nay.
+# LUU Y TRUNG THUC: velo-engine.js (ban WebGL tren web) CHI LAM 2D, khong chay
+# duoc scene 3D nay. File .scene nay mo duoc trong Velo editor desktop; tren
+# web, index.html (Three.js) doc va ve lai scene nay — xem README.md.
+node Main {
+  Environment3D { sky = [88, 78, 138]  ground = [95, 85, 90]  ambient = 0.7  fog_color = [100, 95, 145]  fog_density = 0.022 }
+  node Sun {
+    DirectionalLight3D { direction = [-0.5, -1, -0.35]  color = [255, 200, 160]  intensity = 0.9 }
+  }
+  node Camera {
+    Transform3D { position = [0, 4, -8] }
+    Camera3D { fov = 55 }
+    FollowCamera { target = "World/Hero"  distance = 7.5  height = 3.2  yaw = 0 }
+  }
+  node World {
+    node Ground {
+      Transform3D { scale = [200, 1, 200] }
+      MeshRenderer3D { mesh = "grid"  grid_cells = 100  color = [92, 150, 92]  pattern = "noise" }
+    }
+    node Plaza {
+      Transform3D { position = [0, 0.02, 0]  scale = [11, 1, 11] }
+      MeshRenderer3D { mesh = "grid"  grid_cells = 6  color = [170, 160, 150]  pattern = "tiles" }
+    }
+    node Path1 {
+      Transform3D { position = [0, 0.03, -21]  scale = [3, 1, 14] }
+      MeshRenderer3D { mesh = "plane"  color = [170, 140, 100]  pattern = "noise" }
+    }
+    node Path2 {
+      Transform3D { position = [0, 0.03, -7]  scale = [3, 1, 14] }
+      MeshRenderer3D { mesh = "plane"  color = [170, 140, 100]  pattern = "noise" }
+    }
+    node Path3 {
+      Transform3D { position = [0, 0.03, 4]  scale = [3, 1, 8] }
+      MeshRenderer3D { mesh = "plane"  color = [170, 140, 100]  pattern = "noise" }
+    }
+    node TownHall {
+      Transform3D { position = [0, 0, 8] }
+      node Base {
+        Transform3D { position = [0, 2, 0]  scale = [6, 4, 5] }
+        MeshRenderer3D { mesh = "cube"  color = [200, 180, 140]  pattern = "tiles"  shadow = true }
+      }
+      node Roof {
+        Transform3D { position = [0, 5, 0]  scale = [7, 2.5, 6] }
+        MeshRenderer3D { mesh = "cone"  color = [160, 60, 60]  shadow = true }
+      }
+      node Door {
+        Transform3D { position = [0, 1, -2.55]  scale = [1.4, 2, 0.2] }
+        MeshRenderer3D { mesh = "cube"  color = [90, 60, 40] }
+      }
+      node Banner {
+        Transform3D { position = [0, 1.5, -2.7]  scale = [1, 1.2, 0.1] }
+        MeshRenderer3D { mesh = "cube"  color = [255, 215, 120]  emissive = [60, 40, 0] }
+      }
+      Health { max = 100  team = "town" }
+    }
+    node House1 {
+      Transform3D { position = [-8, 0, 8] }
+      node Base {
+        Transform3D { position = [0, 1, 0]  scale = [3, 2, 3] }
+        MeshRenderer3D { mesh = "cube"  color = [210, 190, 160]  pattern = "tiles"  shadow = true }
+      }
+      node Roof {
+        Transform3D { position = [0, 2.9, 0]  scale = [3.6, 1.8, 3.6] }
+        MeshRenderer3D { mesh = "cone"  color = [120, 70, 70] }
+      }
+    }
+    node House2 {
+      Transform3D { position = [8, 0, 8] }
+      node Base {
+        Transform3D { position = [0, 1, 0]  scale = [3, 2, 3] }
+        MeshRenderer3D { mesh = "cube"  color = [190, 200, 210]  pattern = "tiles"  shadow = true }
+      }
+      node Roof {
+        Transform3D { position = [0, 2.9, 0]  scale = [3.6, 1.8, 3.6] }
+        MeshRenderer3D { mesh = "cone"  color = [70, 90, 140] }
+      }
+    }
+    node House3 {
+      Transform3D { position = [-8, 0, -6] }
+      node Base {
+        Transform3D { position = [0, 1, 0]  scale = [3, 2, 3] }
+        MeshRenderer3D { mesh = "cube"  color = [200, 170, 150]  pattern = "tiles"  shadow = true }
+      }
+      node Roof {
+        Transform3D { position = [0, 2.9, 0]  scale = [3.6, 1.8, 3.6] }
+        MeshRenderer3D { mesh = "cone"  color = [140, 90, 60] }
+      }
+    }
+    node House4 {
+      Transform3D { position = [8, 0, -6] }
+      node Base {
+        Transform3D { position = [0, 1, 0]  scale = [3, 2, 3] }
+        MeshRenderer3D { mesh = "cube"  color = [180, 200, 170]  pattern = "tiles"  shadow = true }
+      }
+      node Roof {
+        Transform3D { position = [0, 2.9, 0]  scale = [3.6, 1.8, 3.6] }
+        MeshRenderer3D { mesh = "cone"  color = [60, 120, 80] }
+      }
+    }
+    node WallNorth {
+      Transform3D { position = [0, 1.25, 14]  scale = [28, 2.5, 1] }
+      MeshRenderer3D { mesh = "cube"  color = [150, 145, 140]  pattern = "tiles"  shadow = true }
+    }
+    node WallSouthLeft {
+      Transform3D { position = [-8, 1.25, -14]  scale = [12, 2.5, 1] }
+      MeshRenderer3D { mesh = "cube"  color = [150, 145, 140]  pattern = "tiles"  shadow = true }
+    }
+    node WallSouthRight {
+      Transform3D { position = [8, 1.25, -14]  scale = [12, 2.5, 1] }
+      MeshRenderer3D { mesh = "cube"  color = [150, 145, 140]  pattern = "tiles"  shadow = true }
+    }
+    node WallEast {
+      Transform3D { position = [14, 1.25, 0]  scale = [1, 2.5, 28] }
+      MeshRenderer3D { mesh = "cube"  color = [150, 145, 140]  pattern = "tiles"  shadow = true }
+    }
+    node WallWest {
+      Transform3D { position = [-14, 1.25, 0]  scale = [1, 2.5, 28] }
+      MeshRenderer3D { mesh = "cube"  color = [150, 145, 140]  pattern = "tiles"  shadow = true }
+    }
+    node GatePostL {
+      Transform3D { position = [-1.6, 1.75, -14]  scale = [0.8, 3.5, 0.8] }
+      MeshRenderer3D { mesh = "cube"  color = [120, 110, 105]  pattern = "tiles"  shadow = true }
+    }
+    node GatePostR {
+      Transform3D { position = [1.6, 1.75, -14]  scale = [0.8, 3.5, 0.8] }
+      MeshRenderer3D { mesh = "cube"  color = [120, 110, 105]  pattern = "tiles"  shadow = true }
+    }
+    node GateArch {
+      Transform3D { position = [0, 3.4, -14]  scale = [4, 0.8, 1] }
+      MeshRenderer3D { mesh = "cube"  color = [120, 110, 105]  pattern = "tiles" }
+    }
+    node TowerNE {
+      Transform3D { position = [14, 0, 14] }
+      node Base {
+        Transform3D { position = [0, 2.5, 0]  scale = [2.2, 5, 2.2] }
+        MeshRenderer3D { mesh = "cylinder"  color = [140, 135, 130]  pattern = "tiles"  shadow = true }
+      }
+      node Platform {
+        Transform3D { position = [0, 5.3, 0]  scale = [3, 0.6, 3] }
+        MeshRenderer3D { mesh = "cylinder"  color = [110, 105, 100] }
+      }
+      node Roof {
+        Transform3D { position = [0, 6.4, 0]  scale = [3.2, 1.6, 3.2] }
+        MeshRenderer3D { mesh = "cone"  color = [160, 60, 60] }
+      }
+      TowerDefense { range = 12  cooldown = 0.8  damage = 20 }
+    }
+    node TowerNW {
+      Transform3D { position = [-14, 0, 14] }
+      node Base {
+        Transform3D { position = [0, 2.5, 0]  scale = [2.2, 5, 2.2] }
+        MeshRenderer3D { mesh = "cylinder"  color = [140, 135, 130]  pattern = "tiles"  shadow = true }
+      }
+      node Platform {
+        Transform3D { position = [0, 5.3, 0]  scale = [3, 0.6, 3] }
+        MeshRenderer3D { mesh = "cylinder"  color = [110, 105, 100] }
+      }
+      node Roof {
+        Transform3D { position = [0, 6.4, 0]  scale = [3.2, 1.6, 3.2] }
+        MeshRenderer3D { mesh = "cone"  color = [160, 60, 60] }
+      }
+      TowerDefense { range = 12  cooldown = 0.8  damage = 20 }
+    }
+    node TowerSE {
+      Transform3D { position = [14, 0, -14] }
+      node Base {
+        Transform3D { position = [0, 2.5, 0]  scale = [2.2, 5, 2.2] }
+        MeshRenderer3D { mesh = "cylinder"  color = [140, 135, 130]  pattern = "tiles"  shadow = true }
+      }
+      node Platform {
+        Transform3D { position = [0, 5.3, 0]  scale = [3, 0.6, 3] }
+        MeshRenderer3D { mesh = "cylinder"  color = [110, 105, 100] }
+      }
+      node Roof {
+        Transform3D { position = [0, 6.4, 0]  scale = [3.2, 1.6, 3.2] }
+        MeshRenderer3D { mesh = "cone"  color = [160, 60, 60] }
+      }
+      TowerDefense { range = 12  cooldown = 0.8  damage = 20 }
+    }
+    node TowerSW {
+      Transform3D { position = [-14, 0, -14] }
+      node Base {
+        Transform3D { position = [0, 2.5, 0]  scale = [2.2, 5, 2.2] }
+        MeshRenderer3D { mesh = "cylinder"  color = [140, 135, 130]  pattern = "tiles"  shadow = true }
+      }
+      node Platform {
+        Transform3D { position = [0, 5.3, 0]  scale = [3, 0.6, 3] }
+        MeshRenderer3D { mesh = "cylinder"  color = [110, 105, 100] }
+      }
+      node Roof {
+        Transform3D { position = [0, 6.4, 0]  scale = [3.2, 1.6, 3.2] }
+        MeshRenderer3D { mesh = "cone"  color = [160, 60, 60] }
+      }
+      TowerDefense { range = 12  cooldown = 0.8  damage = 20 }
+    }
+    node Portal {
+      Transform3D { position = [0, 0, -28] }
+      node Ring {
+        Transform3D { position = [0, 2, 0]  rotation = [90, 0, 0]  scale = [2.2, 2.2, 2.2] }
+        MeshRenderer3D { mesh = "torus"  color = [210, 140, 255]  emissive = [120, 50, 200]  rim = 1 }
+      }
+      node Swirl {
+        Transform3D { position = [0, 2, 0]  rotation = [90, 0, 0]  scale = [2.1, 2.1, 2.1] }
+        Spin3D { speed = [0, 120, 0] }
+        MeshRenderer3D { mesh = "disc"  color = [200, 110, 255, 140]  blend = "additive"  unlit = true  pattern = "stripes"  uv_scale = [2, 2]  uv_scroll = [0.5, 0] }
+      }
+      node Sparks {
+        Transform3D { position = [0, 2, 0]  rotation = [90, 0, 0] }
+        Particles3D { preset = "portal" }
+      }
+      node Base {
+        Transform3D { position = [0, 0.1, 0]  scale = [4, 0.2, 1.4] }
+        MeshRenderer3D { mesh = "cube"  color = [100, 95, 110]  pattern = "tiles" }
+      }
+      PointLight3D { color = [200, 120, 255]  intensity = 2  range = 8 }
+      EnemySpawner { prefab_slime = @asset("d3a10003")  prefab_drone = @asset("d3a10004")  prefab_golem = @asset("d3a10005")  path = [[0, -28], [0, -14], [0, 0], [0, 8]] }
+    }
+    node HealSpring {
+      Transform3D { position = [11, 0.05, 4] }
+      node Pad {
+        Transform3D { scale = [2.4, 0.1, 2.4] }
+        MeshRenderer3D { mesh = "cylinder"  color = [120, 230, 150]  emissive = [20, 90, 40]  rim = 0.6 }
+      }
+      Particles3D { preset = "heal" }
+      HealZone { radius = 1.4 }
+      PointLight3D { color = [120, 255, 150]  intensity = 1.2  range = 5 }
+    }
+    node Torch1 from @asset("d3a10006") { Transform3D { position = [3, 0, -12] } }
+    node Torch2 from @asset("d3a10006") { Transform3D { position = [-3, 0, -12] } }
+    node Torch3 from @asset("d3a10006") { Transform3D { position = [3, 0, 4] } }
+    node Torch4 from @asset("d3a10006") { Transform3D { position = [-3, 0, 4] } }
+    node Torch5 from @asset("d3a10006") { Transform3D { position = [5, 0, -20] } }
+    node Torch6 from @asset("d3a10006") { Transform3D { position = [-5, 0, -20] } }
+    node Tree1 from @asset("d3a10007") { Transform3D { position = [20, 0, -10] } }
+    node Tree2 from @asset("d3a10007") { Transform3D { position = [-20, 0, 5]  scale = [1.3, 1.3, 1.3] } }
+    node Tree3 from @asset("d3a10007") { Transform3D { position = [18, 0, 18]  scale = [1.2, 1.4, 1.2] } }
+    node Tree4 from @asset("d3a10007") { Transform3D { position = [-18, 0, -20] } }
+    node Tree5 from @asset("d3a10007") { Transform3D { position = [22, 0, 8]  scale = [1.4, 1.2, 1.4] } }
+    node Tree6 from @asset("d3a10007") { Transform3D { position = [-22, 0, -8]  scale = [0.9, 1.1, 0.9] } }
+    node Crystal1 from @asset("d3a10008") { Transform3D { position = [12, 0, 12] } }
+    node Crystal2 from @asset("d3a10008") { Transform3D { position = [-12, 0, 10]  rotation = [0, 40, 0]  scale = [1.3, 1.3, 1.3] } }
+    node Crystal3 from @asset("d3a10008") { Transform3D { position = [10, 0, -10]  rotation = [0, 80, 0] } }
+    node Fireflies {
+      Particles3D { preset = "fireflies"  box = [40, 3, 40] }
+    }
+    node Slime1 from @asset("d3a10003") { Transform3D { position = [4, 0, -22] } }
+    node Slime2 from @asset("d3a10003") {
+      Transform3D { position = [-4, 0, -24]  scale = [1.4, 1.4, 1.4] }
+      node Body { MeshRenderer3D { color = [240, 120, 160]  emissive = [60, 10, 30] } }
+    }
+    node Drone1 from @asset("d3a10004") { Transform3D { position = [0, 2.4, -20] } }
+    node Golem from @asset("d3a10005") { Transform3D { position = [14, 0, -24] } }
+    node Hero {
+      Transform3D { position = [2, 0, -10] }
+      SkinnedModel3D { model = @asset("a3d0f8b1")  rim = 0.25 }
+      HeroController { }
+      Health { max = 8  team = "hero" }
+      HeroCombat { }
+      node Trail {
+        Trail3D { offset = [0, 1, 0]  width = 0.6  duration = 0.35  emitting = false }
+      }
+      node Dust {
+        Particles3D { preset = "dust" }
+      }
+      node Halo {
+        Transform3D { position = [0, 0.06, 0]  scale = [1.5, 1.5, 1.5] }
+        Spin3D { speed = [0, 60, 0] }
+        MeshRenderer3D { mesh = "ring"  color = [120, 200, 255, 160]  blend = "additive"  unlit = true }
+      }
+    }
+  }
+  node HUD {
+    Canvas { }
+    node TownHp {
+      position = [20, 16]
+      Label { text = "Town HP: 100"  bind = "town_hp"  bind_format = "Town HP: {}"  size = 30  shadow_color = [0, 0, 0, 160]  shadow_offset = [1, 2] }
+      Widget { align_left = true  left = 20  align_top = true  top = 16 }
+    }
+    node TownHpBar {
+      position = [150, 68]
+      UITransform { size = [220, 16] }
+      ProgressBar { bind = "town_hp"  bind_max_key = "max_town_hp"  progress = 1  fill_color = [235, 70, 80, 255]  back_color = [0, 0, 0, 140]  radius = 6 }
+      Widget { align_left = true  left = 50  align_top = true  top = 60 }
+    }
+    node WaveLabel {
+      position = [290, 16]
+      Label { text = "Wave: 0"  bind = "wave"  bind_format = "Wave: {}"  size = 22  color = [255, 220, 160]  shadow_color = [0, 0, 0, 160]  shadow_offset = [1, 2] }
+      Widget { align_left = true  left = 200  align_top = true  top = 22 }
+    }
+    node GoldLabel {
+      position = [20, 92]
+      Label { text = "Gold: 0"  bind = "gold"  bind_format = "Gold: {}"  size = 22  color = [255, 220, 120]  shadow_color = [0, 0, 0, 160]  shadow_offset = [1, 2] }
+      Widget { align_left = true  left = 20  align_top = true  top = 92 }
+    }
+    node KillsLabel {
+      position = [20, 122]
+      Label { text = "Kills: 0"  bind = "kills"  bind_format = "Kills: {}"  size = 22  color = [220, 255, 220]  shadow_color = [0, 0, 0, 160]  shadow_offset = [1, 2] }
+      Widget { align_left = true  left = 20  align_top = true  top = 122 }
+    }
+    node Help {
+      position = [20, 526]
+      Label { text = "Keo 1 ngon de xoay camera, chum 2 ngon de phong to — Bam 'Bat dau dot' de goi quai tu Portal"  size = 18  color = [255, 255, 255, 230]  valign = "bottom"  shadow_color = [0, 0, 0, 160]  shadow_offset = [1, 2] }
+      Widget { align_left = true  left = 20  align_bottom = true  bottom = 14 }
+    }
+  }
+}
