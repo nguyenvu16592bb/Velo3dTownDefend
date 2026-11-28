@@ -1,0 +1,12 @@
+# A town house: a plaster cube with a cone roof.
+node House {
+  Transform3D { }
+  node Base {
+    Transform3D { position = [0, 1, 0]  scale = [3, 2, 3] }
+    MeshRenderer3D { mesh = "cube"  color = [210, 190, 160]  pattern = "tiles"  shadow = true }
+  }
+  node Roof {
+    Transform3D { position = [0, 2.9, 0]  scale = [3.6, 1.8, 3.6] }
+    MeshRenderer3D { mesh = "cone"  color = [120, 70, 70] }
+  }
+}

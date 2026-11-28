@@ -1,0 +1,22 @@
+# An archer tower: a stone cylinder with a rotating head (TowerShot turns it toward
+# the target) that shoots bolts at the nearest enemy (TowerDefense picks the target).
+node Tower {
+  Transform3D { }
+  TowerDefense { range = 12  cooldown = 0.8  damage = 20 }
+  TowerShot { }
+  node Base {
+    Transform3D { position = [0, 2.5, 0]  scale = [2.2, 5, 2.2] }
+    MeshRenderer3D { mesh = "cylinder"  color = [140, 135, 130]  pattern = "tiles"  shadow = true }
+  }
+  node Head {
+    Transform3D { position = [0, 5.3, 0] }
+    node Platform {
+      Transform3D { scale = [3, 0.6, 3] }
+      MeshRenderer3D { mesh = "cylinder"  color = [110, 105, 100] }
+    }
+    node Roof {
+      Transform3D { position = [0, 1.1, 0]  scale = [3.2, 1.6, 3.2] }
+      MeshRenderer3D { mesh = "cone"  color = [160, 60, 60] }
+    }
+  }
+}

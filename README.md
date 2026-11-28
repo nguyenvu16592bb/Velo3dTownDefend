@@ -1,81 +1,46 @@
-# Velo Town Defend — Demo 3D
+# Velo3dTownDefend
 
-Demo thủ thành 3D theo định dạng scene của Velo: quái vật chui ra từ Portal
-ở phía Nam, đi dọc đường qua Cổng vào Town Hall; 4 tháp cung thủ ở 4 góc
-tường tự động bắn hạ chúng. Chặn hết 5 đợt là thắng, Town HP về 0 là thua.
+Repo demo + game 3D theo Velo Engine
+([velo-engine/velo](https://github.com/velo-engine/velo/tree/3d), nhánh `3d`).
+
+## Có gì trong repo
+
+| Thứ | Mở ở đâu |
+| --- | --- |
+| **Game Town Defend** — ví dụ game đúng cấu trúc `examples/demo3d`, chạy trên Mac/PC bằng Velo engine desktop (`v run examples/towndefend`) | Thư mục [`towndefend/`](https://github.com/nguyenvu16592bb/Velo3dTownDefend/tree/main/towndefend) — đọc `towndefend/README.md`, chạy `towndefend/run-mac.sh` trên Mac |
+| **Demo 3D gốc** — scene + code V gốc của Velo, và trang chơi được trên điện thoại | `demo3d.html` (xem mục Demo3d gốc bên dưới) |
+| `prefabs/` | 7 prefab gốc demo3d (slime, drone, golem, torch, tree, crystal, orb), copy nguyên văn, md5 khớp với upstream |
 
 ## Nói thẳng trước: Velo web chỉ làm 2D
 
 - `velo-engine.js` — bản runtime WebGL trên web của Velo — **chỉ làm 2D**,
-  không có ký hiệu 3D nào, **không chạy được scene 3D này**. Không có cách
-  nào "bật" nó chạy 3D.
-- `town-defend.scene` là file `.scene` thật theo định dạng Velo editor
-  desktop (cùng kiểu với `demo3d` trong `main.scene`): mở được trong
-  **Velo editor desktop**.
-- `index.html` là viewer độc lập bằng **Three.js**: nó đọc
-  `town-defend.scene` (lấy vị trí Torch/Tree/Crystal, đếm node) rồi vẽ lại
-  thị trấn và cho chơi được luôn. Đây là cách "JS port" — giống như
-  MapEditor VeloImport của studio — không phải Velo web chạy 3D.
+  không có ký hiệu 3D nào, **không chạy được game 3D**.
+- Trang `demo3d.html` là bản port **Three.js** đọc lại file `.scene` —
+  giống cách MapEditor VeloImport của studio — không phải Velo web chạy 3D.
+- Game 3D thật (Town Defend) chỉ chạy trên Mac/PC bằng Velo engine
+  desktop. Không có file nhị phân / FBX nào trong repo này (hero FBX
+  3,8 MB được `run-mac.sh` copy từ repo Velo gốc lúc chạy).
 
-## File trong repo
+## Ghi chú dọn dẹp (28/11/2026)
 
-| File | Nội dung |
-| --- | --- |
-| `index.html` | Viewer + game Three.js r128 (CDN), chơi bằng cảm ứng |
-| `town-defend.scene` | Scene Velo thật: Environment3D hoàng hôn, Sun, Camera3D + FollowCamera theo Hero, Ground 200x200, Plaza, Town Hall, 4 nhà, tường thành + Cổng phía Nam, 4 tháp cung thủ, Portal (z=-28), đường đi, HealSpring, Fireflies, Hero (tham chiếu `@asset("a3d0f8b1")` — chỉ tham chiếu, không kèm file FBX), Slime/Drone/Golem mẫu, HUD bind `town_hp` / `wave` / `gold` / `kills` |
-| `prefabs/slime.scene` + `.meta` | Prefab Slime (`d3a10003`) |
-| `prefabs/drone.scene` + `.meta` | Prefab Drone (`d3a10004`) |
-| `prefabs/golem.scene` + `.meta` | Prefab Golem (`d3a10005`) |
-| `prefabs/torch.scene` + `.meta` | Prefab Torch (`d3a10006`) |
-| `prefabs/tree.scene` + `.meta` | Prefab Tree (`d3a10007`) |
-| `prefabs/crystal.scene` + `.meta` | Prefab Crystal (`d3a10008`) |
-| `prefabs/orb.scene` + `.meta` | Prefab Orb (`d3a10002`, giữ nguyên từ demo3d) |
-
-Các prefab được copy nguyên văn từ fixture demo3d, md5 khớp 100%.
-Không có file nhị phân / FBX nào trong repo này.
+Bản Town Defend đầu tiên (file scene + viewer web ở thư mục gốc) đã được
+gỡ: file scene đó dùng các component không tồn tại trong Velo engine nên
+không thể chạy thật trong editor/engine. Bản thay thế đúng — đã kiểm
+chứng bằng `v -check` với V 0.5.2 — nằm trong thư mục `towndefend/`
+(`main.v`, `game.v`, `combat.v`, `assets/scenes/main.scene`,
+`assets/prefabs/`). Trang `index.html` ở thư mục gốc giờ chỉ còn là
+trang dẫn (landing page) tới 2 thứ trên.
 
 ## Mở trên điện thoại
 
-GitHub Pages **CHƯA bật** trên repo này — sau khi push, bạn cần bật Pages
-cho repo `nguyenvu16592bb/Velo3dTownDefend` (Settings → Pages → Branch:
-`main`), rồi mở:
+GitHub Pages đã bật trên repo này:
 
-**https://nguyenvu16592bb.github.io/Velo3dTownDefend/**
-
-Mở bằng file cũng được: viewer có bố cục dự phòng sẵn trong code nên vẫn
-hiện thị trấn và chơi được ngay cả khi không tải được file `.scene`.
-
-## Điều khiển (cảm ứng, không cần bàn phím)
-
-- **Kéo 1 ngón**: xoay camera quanh thị trấn
-- **Chụm 2 ngón**: phóng to / thu nhỏ
-- **▶ Bắt đầu đợt**: gọi đợt quái tiếp theo từ Portal
-- **↻ Chơi lại**: reset HP / đợt / vàng / số quái đã hạ
-
-## Luật chơi
-
-- Đợt N có `4 + 2N` quái: Slime (HP 40, đi bộ), Drone (HP 30, bay, từ đợt 2),
-  Golem (HP 200, từ đợt 3, 1 con cuối đợt).
-- Quái đi từ Portal (z=-28) qua Cổng (z=-14) tới Town Hall (z=8), tốc độ
-  ~1,2–2 m/s (Golem chậm hơn, ~0,9 m/s).
-- 4 tháp cung thủ tự bắn: tầm 12, bắn mỗi 0,8 giây, sát thương 20.
-- Quái tới Town Hall: −10 HP (Golem −25) rồi biến mất.
-- Hạ 1 quái: +10 vàng. Dọn sạch 1 đợt: +50 vàng.
-- **Thắng**: dọn sạch đợt 5. **Thua**: Town HP về 0.
-
-## Giới hạn đã biết (nói thật)
-
-- Chưa thử trên điện thoại thật — mới kiểm tra bằng máy chủ thử nội bộ.
-- Hero trong viewer là hình khối đơn giản, không phải model FBX
-  `than_dieu_run.fbx` / `@asset("a3d0f8b1")` trong file `.scene`.
-- Viewer không chạy bằng Velo web runtime (nó chỉ làm 2D) mà là bản port
-  Three.js đọc lại file `.scene`.
-- Đuốc chỉ dùng 2 đèn điểm thật (Portal + 1 đuốc) để nhẹ máy điện thoại,
-  các đuốc còn lại dùng vật liệu phát sáng.
+- Trang dẫn: **https://nguyenvu16592bb.github.io/Velo3dTownDefend/**
+- Chơi demo 3D gốc: **https://nguyenvu16592bb.github.io/Velo3dTownDefend/demo3d.html**
 
 ## Demo3d gốc (velo-engine/velo@3d)
 
-Thêm ngày 2026-11-28 (chưa đẩy lên GitHub): scene demo 3D **gốc** của
+Thêm ngày 2026-11-28 (đã đẩy lên GitHub, commit `ec4b4ff`): scene demo 3D **gốc** của
 Velo Engine, copy nguyên văn từ repo
 [velo-engine/velo](https://github.com/velo-engine/velo/tree/3d),
 branch `3d`, tree SHA `91d04dbe76ad05c1558349b8f1e6cb22b864cf8b`.

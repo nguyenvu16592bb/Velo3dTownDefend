@@ -1,0 +1,6 @@
+# A town wall segment: a plain stone block. Instances scale it to the length they need
+# (long walls, short gate posts, the gate arch) through their own Transform3D.
+node Wall {
+  Transform3D { scale = [12, 2.5, 1] }
+  MeshRenderer3D { mesh = "cube"  color = [150, 145, 140]  pattern = "tiles"  shadow = true }
+}
